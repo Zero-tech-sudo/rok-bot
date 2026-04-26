@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoK Automation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Login Screen -->
+    <div id="login-page" class="flex items-center justify-center min-h-screen bg-gray-950 p-4">
+        <div class="flex flex-col md:flex-row gap-6 max-w-4xl w-full">
+            <!-- Login Form -->
+            <div class="bg-gray-800 p-8 rounded-lg border border-gray-700 flex-1 shadow-xl">
+                <h2 class="text-2xl font-bold text-yellow-500 mb-6 text-center">RoK Bot Login</h2>
+                <div class="space-y-4">
+                    <input type="text" id="username" placeholder="Username" class="w-full p-3 rounded bg-gray-900 border border-gray-700 focus:border-yellow-500 outline-none">
+                    <input type="password" id="password" placeholder="Password" class="w-full p-3 rounded bg-gray-900 border border-gray-700 focus:border-yellow-500 outline-none">
+                    <button onclick="login()" class="w-full bg-yellow-600 hover:bg-yellow-700 p-3 rounded font-bold transition">Sign In</button>
+                    <p id="login-error" class="text-red-500 text-sm hidden text-center">Invalid credentials</p>
+                </div>
+            </div>
+
+            <!-- Free Trial Information -->
+            <div class="bg-gray-800 p-8 rounded-lg border border-gray-700 flex-1 shadow-xl">
+                <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">Not sure yet? Try it first.</p>
+                <h2 class="text-2xl font-bold text-yellow-500 mb-4">Free Trial</h2>
+                <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                    Request a free trial account with one governor — no payment required. Farm for a few days, explore the full portal, and see the resources come in before you commit to a plan.
+                </p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center text-sm text-gray-300"><i class="fas fa-check-circle text-green-500 mr-3"></i> Full portal access</li>
+                    <li class="flex items-center text-sm text-gray-300"><i class="fas fa-check-circle text-green-500 mr-3"></i> 1 governor included</li>
+                    <li class="flex items-center text-sm text-gray-300"><i class="fas fa-check-circle text-green-500 mr-3"></i> No credit card needed</li>
+                </ul>
+                <div class="space-y-4">
+                    <a href="#" class="block w-full bg-yellow-600 hover:bg-yellow-700 text-center p-3 rounded font-bold transition text-sm">
+                        Get Started via Discord
+                    </a>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 text-center py-3 rounded font-bold transition text-xs flex items-center justify-center">
+                            <i class="fab fa-windows mr-2 text-blue-400"></i> Windows Download
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 text-center py-3 rounded font-bold transition text-xs flex items-center justify-center">
+                            <i class="fab fa-apple mr-2 text-gray-400"></i> MacBook Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-dashboard" class="flex h-screen hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-800 border-r border-gray-700">
+            <div class="p-6 text-2xl font-bold text-yellow-500">ROK-BOT</div>
+            <nav class="mt-6">
+                <a href="#" class="flex items-center px-6 py-3 bg-gray-700 border-l-4 border-yellow-500">
+                    <i class="fas fa-chart-line mr-3"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 hover:bg-gray-700 transition">
+                    <i class="fas fa-users mr-3"></i> Governors
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 hover:bg-gray-700 transition">
+                    <i class="fas fa-robot mr-3"></i> Bot Workers
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 hover:bg-gray-700 transition">
+                    <i class="fas fa-shield-alt mr-3"></i> Security
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 hover:bg-gray-700 transition">
+                    <i class="fas fa-download mr-3"></i> Downloads
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-gray-800 p-4 border-b border-gray-700 flex justify-between items-center">
+                <h1 class="text-xl font-semibold">Account Overview</h1>
+                <div class="flex items-center space-x-4">
+                    <span id="db-status" class="text-gray-500 text-sm"><i class="fas fa-database text-xs"></i> DB: Checking...</span>
+                    <span class="text-green-500"><i class="fas fa-circle text-xs"></i> 14 Workers Online</span>
+                    <div class="bg-gray-700 px-3 py-1 rounded text-sm">License: Premium</div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- Status Widgets -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-gray-400 text-sm mb-2">Total Power</h3>
+                        <p class="text-2xl font-bold">142.5M</p>
+                        <span class="text-green-500 text-sm">+2.4M today</span>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-gray-400 text-sm mb-2">Active Sessions</h3>
+                        <p class="text-2xl font-bold">12 / 15</p>
+                        <div class="w-full bg-gray-700 h-2 mt-2 rounded">
+                            <div class="bg-yellow-500 h-2 rounded" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-gray-400 text-sm mb-2">RSS Gathered (24h)</h3>
+                        <p id="dashboard-rss-counter" class="text-2xl font-bold text-emerald-500">850.0M</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-gray-400 text-sm mb-2">Watchdog Alerts</h3>
+                        <p class="text-2xl font-bold text-red-500">0</p>
+                    </div>
+                </div>
+
+                <!-- Governor Management Table -->
+                <div class="bg-gray-800 rounded-lg border border-gray-700">
+                    <div class="p-4 border-b border-gray-700 flex justify-between">
+                        <h2 class="text-lg font-semibold">Governor Management</h2>
+                        <button class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded text-sm transition">Add Account</button>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-gray-400 text-sm border-b border-gray-700">
+                                <th class="p-4">Governor Name</th>
+                                <th class="p-4">Region/Server</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Behavior</th>
+                                <th class="p-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-700 hover:bg-gray-750">
+                                <td class="p-4">King_Slayer_01</td>
+                                <td class="p-4">Kingdom 2405</td>
+                                <td class="p-4"><span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs">Farming</span></td>
+                                <td class="p-4">Aggressive Gathering</td>
+                                <td class="p-4">
+                                    <button class="text-blue-400 hover:underline mr-2">Edit</button>
+                                    <button onclick="stopSession('King_Slayer_01', this)" class="text-red-400 hover:underline">Stop</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize icons safely
+        if (window.lucide) lucide.createIcons();
+
+        // Check Auth on Load
+        window.onload = async () => {
+            try {
+                const res = await fetch('/api/check-auth');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.authenticated) {
+                        showDashboard();
+                        checkDbStatus();
+                    }
+                }
+            } catch (err) {
+                console.warn("Backend not reachable. Running in offline/preview mode.");
+                // Icons might need re-rendering if landing page was hidden
+                if (window.lucide) lucide.createIcons();
+            }
+        };
+
+        // Live Counter Animation
+        let rssMockValue = 850000;
+        let rssDashboardValue = 850000000;
+
+        function updateCounters() {
+            rssMockValue += Math.floor(Math.random() * 200) + 50;
+            const mockEl = document.getElementById('mock-rss-counter');
+            if (mockEl) mockEl.textContent = (rssMockValue / 1000).toFixed(1) + 'k';
+
+            rssDashboardValue += Math.floor(Math.random() * 5000) + 1000;
+            const dashEl = document.getElementById('dashboard-rss-counter');
+            if (dashEl) dashEl.textContent = (rssDashboardValue / 1000000).toFixed(1) + 'M';
+        }
+        setInterval(updateCounters, 2000);
+
+        function showDashboard() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('main-dashboard').classList.remove('hidden');
+        }
+
+        async function checkDbStatus() {
+            try {
+                const res = await fetch('/api/db-status');
+                const data = await res.json();
+                const el = document.getElementById('db-status');
+                if (data.connected) {
+                    el.className = 'text-green-500 text-sm';
+                    el.innerHTML = '<i class="fas fa-database text-xs"></i> DB: Online';
+                } else {
+                    el.className = 'text-red-500 text-sm';
+                    el.innerHTML = '<i class="fas fa-database text-xs"></i> DB: Offline';
+                }
+            } catch (e) {
+                console.error('DB Status Check failed', e);
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (res.ok) {
+                    showDashboard();
+                    checkDbStatus();
+                } else {
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Login failed', err);
+            }
+        }
+
+        async function stopSession(governorId, btn) {
+            if (!confirm(`Are you sure you want to stop the session for ${governorId}?`)) return;
+
+            try {
+                const response = await fetch('/api/stop-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ governorId })
+                });
+
+                const data = await response.json();
+                if (data.status === 'success') {
+                    // Update the UI dynamically
+                    const row = btn.closest('tr');
+                    const statusBadge = row.querySelector('td:nth-child(3) span');
+                    
+                    statusBadge.textContent = 'Idle';
+                    statusBadge.className = 'bg-gray-700 text-gray-400 px-2 py-1 rounded text-xs';
+                    btn.remove(); // Remove the stop button as the session is no longer active
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Error stopping session:', error);
+                alert('Failed to connect to the server.');
+            }
+        }
+    </script>
+</body>
+</html>

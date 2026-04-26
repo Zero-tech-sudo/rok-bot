@@ -1,0 +1,27 @@
+{
+  "name": "rok-automation-bot",
+  "version": "1.0.0",
+  "description": "Rise of Kingdoms Automated Bot with Dashboard and Discord Integration",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "bot": "node discord.js",
+    "server": "node license.js"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "^0.284.0",
+    "framer-motion": "^10.16.4",
+    "discord.js": "^14.13.0",
+    "express": "^4.18.2",
+    "mongoose": "^7.5.2",
+    "express-session": "^1.17.3",
+    "bcrypt": "^5.1.1",
+    "google-auth-library": "^9.0.0",
+    "cors": "^2.8.5"
+  }
+}
